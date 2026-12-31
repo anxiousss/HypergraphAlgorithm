@@ -5,25 +5,20 @@
 #include <ranges>
 #include <stdexcept>
 #include <random>
+#include <unordered_set>
+#include <valarray>
 
 
-namespace {
+class ExtremeHypergraph {
+private:
+    std::set<int> vertices;
+    std::set<std::set<int>> edges;
+    int n, k;
+    std::vector<int> degrees;
 
-    class extreme_hypergraph {
-    private:
-        std::set<int> vertices;
-        std::set<std::set<int>> edges;
-        int n, k;
-        std::vector<int> degrees;
-
-        std::vector<int> degrees_vector_generation();
-
-
-    public:
-        extreme_hypergraph(int n_, int k_);
-
-        ~extreme_hypergraph() = default;
-    };
-
-}
+public:
+    ExtremeHypergraph(int n_, int k_);
+    [[nodiscard]] std::vector<int> degrees_vector_generation() const;
+    ~ExtremeHypergraph() = default;
+};
 

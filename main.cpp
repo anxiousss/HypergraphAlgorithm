@@ -1,16 +1,17 @@
 #include <iostream>
+#include <memory>
 #include "utility.h"
+#include "hypergraph.h"
 
 int main() {
-    int n = 5, k = 2;
+    int n = 4, k = 2;
 
-    auto res = utility::generate_combinations(4, 2);
+    std::unique_ptr<ExtremeHypergraph> extremeHypergraph = std::make_unique<ExtremeHypergraph>(n, k);
 
-    for (const auto& vec: res) {
-        for (const auto& a: vec) {
-            std::cout << a << ' ';
-        }
-        std::cout << std::endl;
+    auto degrees = extremeHypergraph->degrees_vector_generation();
+
+    for (auto degree: degrees) {
+      std::cout << degree << ' ';
     }
 
     return 0;

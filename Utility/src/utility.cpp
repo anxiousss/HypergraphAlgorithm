@@ -1,7 +1,7 @@
 #include "utility.h"
 
 namespace utility {
-    inline size_t binom(int n, int k) {
+    size_t binom(int n, int k) {
         if (k < 0 || k > n) return 0;
         if (k > n - k) k = n - k;
         size_t r = 1;
